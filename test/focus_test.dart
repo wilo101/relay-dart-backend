@@ -23,11 +23,11 @@ void main() {
   test('stats count a streak of consecutive days', () async {
     final now = DateTime.now().toUtc();
     for (var i = 0; i < 3; i++) {
-      h.store.addSession('s$i', 20, tag: 'work', at: now.subtract(Duration(days: i)));
+      h.store.addSession('s$i', 20, tag: 'streak-test', at: now.subtract(Duration(days: i)));
     }
     final s = await Harness.json(await h.asAdmin('GET', '/focus/stats'));
     expect(s['streakDays'], 3);
-    expect(s['minutesByTag']['work'], 60);
+    expect(s['minutesByTag']['streak-test'], 60);
   });
 
   test('a gap breaks the streak', () async {
