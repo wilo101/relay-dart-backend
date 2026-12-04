@@ -1,5 +1,7 @@
 # Relay: Dart REST backend (shelf) with roles, orders, customers, webhooks and an AI proxy
 
+[![CI](https://github.com/wilo101/relay-dart-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/wilo101/relay-dart-backend/actions/workflows/ci.yml)
+
 A backend written in **Dart** with **shelf** and **shelf_router**. It is the shared backend for the **Pulse** Flutter Web dashboard and the **Focus Desk** Flutter desktop app.
 
 **Tech:** Dart, shelf, shelf_router, REST API, bearer-token auth (HMAC) with roles, pagination and filtering, signed webhooks with retries, rate limiting, CORS, JSON file store, OpenAI API proxy with offline fallback, Docker.
@@ -59,7 +61,7 @@ test/             auth, orders, customers, webhooks, rate limit, focus, AI proxy
 ```
 
 ## Honest status
-- The code was written without running it. Run `dart analyze` and `dart test` first.
+- CI runs `dart analyze` and `dart test` on every push and pull request, and both pass on the main branch. It has not been load tested.
 - The JSON file store and token auth are simple by design. A production version needs a real database, a slow password hash (argon2 or bcrypt) and a standard JWT library.
 
 ## Screens
