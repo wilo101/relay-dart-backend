@@ -24,7 +24,7 @@ class Auth {
   }
 
   static String hashPassword(String password, String salt, {int rounds = 5000}) {
-    var digest = utf8.encode('$salt:$password');
+    List<int> digest = utf8.encode('$salt:$password');
     for (var i = 0; i < rounds; i++) {
       digest = sha256.convert(digest).bytes;
     }
